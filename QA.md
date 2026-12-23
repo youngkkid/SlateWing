@@ -1,0 +1,23 @@
+# SlateWing initial developer QA
+- Xcode 27.3 (27C47), SDK 27.3, iPhone 17e simulator iOS 26.5. Deployment target 18.0 verified; iOS18 runtime unavailable on this Mac.
+- Debug simulator build, Release simulator, unsigned generic iPhone Release succeeded. Exact built Bundle ID com.shalehummingbird.slatewing, min 18.0, PrivacyInfo.xcprivacy present, demo/sample strings absent from Release executable. AppIcon 1024×1024, no alpha, original AI-designed locally rendered icon.
+- 5 unit tests passed (gross/unknown/overflow, before/after move, canonical mass conversion, CRUD/template/award persistence, corrupt archive no overwrite). UI test passed 35.528s, actual onboarding, invalid name, create trip/bag/item, real packed state, relaunch persistence, achievements. 0 failures.
+- Initial screenshot and actual result bundle/build logs preserved under QA/evidence. Simulator shut down. Independent QA awaiting tests on compact and XR-sized Release.
+- No physical device or iOS18 runtime, no network/booking/publishing/signing.
+
+## Independent device QA and refinements
+- iPhone SE iOS 26.5 weights UI PASS 162.5s. Known planned and packed gross, unknown mass lower/remaining upper bounds, projected destination overflow without mutation; explicit Apply changes bag assignment and persists after relaunch.
+- iPhone SE iOS 26.5 units/reuse PASS 143.5s (updated conservative-weight revision): 2006g gross floor and remaining upper; switching kg/lb and saving unchanged value retains exact grams; reusable copy has separate UUID, unchanged quantity/mass/notes and starts unpacked/unassigned; template/item/bag/trip deletion, bag unassignment, edit persistence and permanent achievement history.
+- iPhone 11 XR-sized iOS 26.5 clean Release PASS 7.8s. Both onboarding slides, no sample entry, empty Departures and reusable items.
+- Accessibility-large SE dashboard screenshot inspected: heading may hyphen-wrap beside decorative icon; action remains visible. Full VoiceOver or all-screen enlarged-type sweep not performed.
+- Hardened archive reading to return empty only for actual missing-file error; permission/directory/read corruption blocks writes. Directional bound formatting uses floor for lower and ceil for upper. Tiny positive overflow remains nonzero. Canonical stored gram values unchanged by formatting preferences. Travel date-zone optional persisted key ensures display/edit retains entered calendar zone across device zone change; old pre-release archives decode with fallback until edited.
+- Evidence independent/ contains 33 screenshots, 3 xcresults, and three logs. Actual simulator time, no physical iPhone or iOS18 runtime.
+
+## Final exact-revision verification
+- Xcode 27.3, SDK 27.3; iPhone 17e iOS 26.5. Final Debug simulator build, Release simulator and unsigned generic iPhone Release all PASS. Verified com.shalehummingbird.slatewing, MinimumOSVersion 18.0, PrivacyInfo.xcprivacy present, no sample or preview fixture strings in Release executable.
+- Final 8 unit tests PASS, including new directional lower/upper bounds, missing vs unreadable archive, saved date timezone across opposite zones/legacy decode, canonical weight and CRUD. Final full developer UI journey PASS in 157.914s (two ~60-second XCTest quiescence waits while entering names, eventually succeeded; no app defect observed or assertions failed). 9/9 total final automated tests, zero failures.
+- Final independent evidence predates only narrow timezone refinement. Actual timezone-change in simulator was not performed; regression proves the domain encoding and display calculation across zones. UI date creation/relaunch path passed final modern test. Legacy archives missing timezone cannot recover original timezone after an earlier zone change; they resolve in current zone until edited.
+- Acceptance: AC01/08 clean XR-sized Release independently passed and final binary checked; AC02/03/04 create/validate/edit/delete and relaunch passed; AC05 earned badges retained; AC06 canonical weight, concrete bounds, preview/apply, same-assignment handling unit/independent verified; AC07 SE/XR/modern and large-type screenshot, not exhaustive VoiceOver; AC09 packing/filter/notes passed; AC10 reusable template independent passed; AC11 unreadable/corrupt read protection tested at unit level; no actual injected disk-full failure.
+- Final screenshot, final xcresult and logs preserved. All 17e simulator processes stopped by designated shutdown; only owned temporary DerivedData caches removed. No signing, publication or external service action.
+
+Repository packaging: QA evidence (logs, screenshots and result bundles) is retained locally under `QA/` and intentionally excluded from public source control.

@@ -1,0 +1,1 @@
+1024×1024 opaque PNG, slate navy luggage tag with limestone suitcase silhouette tilted slightly and sweeping vivid lime wing motif, subtle travel-grid route lines, strong clean geometry readable as a small icon; no text, no mockup, no rounded pre-cropped corners or alpha. Original AI-designed vector illustration rendered locally.
