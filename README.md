@@ -1,4 +1,6 @@
-# SlateWing
+# Slate Wing
 Offline travel packing, baggage and balance planner. Open SlateWing.xcodeproj, choose an iOS 18+ iPhone simulator, Build/Run. A signing team is only needed for installation on a physical device. Add a trip, enter your bag limits/tare, list packing items, toggle packed, view before/after in Balance load and explicitly apply a move. No airline rules are inferred. Weights are stored in canonical grams. Debug onboarding optionally offers sample; Release empty. Settings toggle kg/lb. Run Product > Test. QA.md records actual evidence.
 
 Travel dates retain the calendar timezone in which they were entered, so existing saved itinerary days remain stable after changing device timezone. Pre-release archives lacking that optional value decode safely; their date is interpreted in the current calendar zone until edited. Unknown-weight totals are conservative lower bounds; available capacity is an upper bound until every assigned item has a known weight.
+
+Privacy Policy: [public policy](https://youngkkid.github.io/ios-app-privacy-policies/slate-wing/). Open **Privacy Policy** in Settings/Field kit to view it in an in-app WKWebView, or **Read offline** for the exact bundled HTML without an internet request. The online viewer falls back to the bundled copy if the page cannot load. Only explicitly selected policy links make network requests, and documented external links open in the default browser. Saved app records are not sent to the website.

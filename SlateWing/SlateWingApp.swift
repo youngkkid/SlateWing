@@ -16,7 +16,7 @@ struct LaunchBoard:View{
     var body:some View{
         Group{
             if splash{
-                ZStack{Wing.night.ignoresSafeArea();VStack(spacing:18){WingMark().frame(width:100,height:100).rotationEffect(.degrees(awake ? 0:-12)).scaleEffect(awake ? 1:0.8);Text("SlateWing").font(.system(.largeTitle,design:.monospaced).weight(.bold));Text("PACK / WEIGH / GO").kerning(2).font(.caption.bold()).foregroundStyle(Wing.lime)}}
+                ZStack{Wing.night.ignoresSafeArea();VStack(spacing:18){WingMark().frame(width:100,height:100).rotationEffect(.degrees(awake ? 0:-12)).scaleEffect(awake ? 1:0.8);Text("Slate Wing").font(.system(.largeTitle,design:.monospaced).weight(.bold));Text("PACK / WEIGH / GO").kerning(2).font(.caption.bold()).foregroundStyle(Wing.lime)}}
                     .task{if reduced{awake=true}else{withAnimation(.spring(duration:0.55)){awake=true}};try? await Task.sleep(for:.milliseconds(reduced ? 100:650));splash=false}
             }else if !onboarded{
                 WelcomeBoard{demo in

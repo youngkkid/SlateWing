@@ -32,13 +32,22 @@ struct Achievements:View{
 }
 struct Settings:View{
     @AppStorage("massUnit") private var unit:MassUnit = .kg
+    @State private var policy:PrivacyPolicyChoice?
     var body:some View{
         FlightScreen{
             BoardTitle(code:"PREFERENCES",title:"Settings",detail:"Your values stay intact.")
             Ticket{Text("Weight unit").font(.headline);Picker("Weight unit",selection:$unit){Text("Kilograms").tag(MassUnit.kg);Text("Pounds").tag(MassUnit.lb)}.pickerStyle(.segmented).accessibilityIdentifier("unit");Text("Weights are stored in grams and converted for display. Switching units does not change your saved weights.").font(.caption).foregroundStyle(Wing.dim)}
             Ticket{Text("Private, offline").font(.headline);Text("Your trips live on this device. Limits are entered by you, not fetched from airlines.").foregroundStyle(Wing.dim)}
-            Text("SlateWing 1.0").font(.caption.monospaced()).foregroundStyle(Wing.dim)
+            Ticket {
+                Button { policy = .online } label: {
+                    HStack { Image(systemName:"hand.raised").foregroundStyle(Wing.lime); Text("Privacy Policy").font(.headline); Spacer(); Image(systemName:"chevron.right").foregroundStyle(Wing.lime) }.frame(minHeight:44).contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityIdentifier("privacyPolicyLink")
+                Button { policy = .offline } label: { Text("Read offline").frame(minHeight:44,alignment:.leading).contentShape(Rectangle()) }.font(.subheadline).accessibilityIdentifier("privacyPolicyOffline")
+                Text("The optional online page opens when selected. Read the bundled copy without internet.").font(.caption).foregroundStyle(Wing.dim)
+            }
+            Text("Slate Wing 1.0").font(.caption.monospaced()).foregroundStyle(Wing.dim)
         }.navigationTitle("").navigationBarTitleDisplayMode(.inline)
+        .sheet(item:$policy){PrivacyPolicyScreen(startOnline:$0 == .online)}
     }
 }
 #if DEBUG

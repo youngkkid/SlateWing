@@ -1,7 +1,7 @@
 # SlateWing — individual specification
 
 ## Product
-com.shalehummingbird.slatewing; English, iOS 18.0+, native offline SwiftUI/MVVM. Travel packing and user-entered baggage weight planner. Audience: travelers who want to organize and balance baggage. Flow: create trip with inclusive dates → add bag limit/tare → create categorized checklist items (quantity, per-unit weight or unknown, essential, packed, optional bag, notes) → check actual packing → compare projected load and apply explicit move. No airline database, booking, network, account, hidden behavior, or guarantees about acceptance. Reusable templates save real item definitions.
+com.shalehummingbird.slatewing; English, iOS 18.0+, native offline SwiftUI/MVVM. Travel packing and user-entered baggage weight planner. Audience: travelers who want to organize and balance baggage. Flow: create trip with inclusive dates → add bag limit/tare → create categorized checklist items (quantity, per-unit weight or unknown, essential, packed, optional bag, notes) → check actual packing → compare projected load and apply explicit move. No airline database, booking, app-data network access, account, hidden behavior, or guarantees about acceptance. Only the optional user-selected online privacy policy uses the web; bundled offline reading is available. Reusable templates save real item definitions.
 
 ## Screen map
 1 Departures (trip list ordered departure date, empty state, create, link Settings/Awards/Templates).
