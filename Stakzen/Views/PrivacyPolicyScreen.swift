@@ -4,10 +4,10 @@ import UIKit
 
 /// Only this static public document is opened in the in-app browser.
 enum PrivacyPolicyDocument {
-    static let online = URL(string:"https://youngkkid.github.io/ios-app-privacy-policies/slate-wing/")!
+    static let online = URL(string:"https://stakzen-privacy.felinecord7.chatgpt.site/")!
     static let externalLinks: Set<URL> = [
-        URL(string:"https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages")!,
-        URL(string:"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement")!,
+        URL(string:"https://openai.com/policies/privacy-policy/")!,
+        URL(string:"https://www.cloudflare.com/privacypolicy/")!,
         URL(string:"https://github.com/youngkkid/ios-app-privacy-policies/issues")!
     ]
     static var bundled: URL? { Bundle.main.url(forResource:"PrivacyPolicy",withExtension:"html") }
