@@ -5,7 +5,7 @@ struct TripBoard:View{
     var body:some View{
         NavigationStack{
             FlightScreen{
-                HStack(alignment:.top){BoardTitle(code:"SLATE / WING",title:"Departures",detail:"Your packing board");Spacer();StakzenMark().frame(width:58,height:58)}
+                HStack(alignment:.top){BoardTitle(code:"STAKZEN",title:"Departures",detail:"Your packing board");Spacer();StakzenMark().frame(width:58,height:58)}
                 Ticket(light:true){
                     Text("DEPARTURE LOG").font(.caption.weight(.black).monospaced()).tracking(1)
                     Text("\(deck.archive.trips.count) trips").font(.system(.title,design:.monospaced).bold())
