@@ -1,5 +1,5 @@
 import XCTest
-final class SlateWingUITests:XCTestCase{
+final class StakzenUITests:XCTestCase{
     func testPackingJourney(){
         let app=XCUIApplication();app.launch()
         if app.buttons["Continue"].waitForExistence(timeout:4){app.buttons["Continue"].tap();app.buttons["Open departures"].tap()}

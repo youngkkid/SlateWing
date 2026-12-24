@@ -5,21 +5,21 @@ struct TripBoard:View{
     var body:some View{
         NavigationStack{
             FlightScreen{
-                HStack(alignment:.top){BoardTitle(code:"SLATE / WING",title:"Departures",detail:"Your packing board");Spacer();WingMark().frame(width:58,height:58)}
+                HStack(alignment:.top){BoardTitle(code:"SLATE / WING",title:"Departures",detail:"Your packing board");Spacer();StakzenMark().frame(width:58,height:58)}
                 Ticket(light:true){
                     Text("DEPARTURE LOG").font(.caption.weight(.black).monospaced()).tracking(1)
                     Text("\(deck.archive.trips.count) trips").font(.system(.title,design:.monospaced).bold())
                     ActionButton(title:"New trip"){newTrip=true}.accessibilityIdentifier("newTrip")
                 }
-                if deck.archive.trips.isEmpty{Ticket{Image(systemName:"airplane.departure").font(.largeTitle).foregroundStyle(Wing.lime);Text("No trips yet").font(.title2.bold());Text("Create a trip to start your first packing list.").foregroundStyle(Wing.dim)}}
+                if deck.archive.trips.isEmpty{Ticket{Image(systemName:"airplane.departure").font(.largeTitle).foregroundStyle(BoardPalette.green);Text("No trips yet").font(.title2.bold());Text("Create a trip to start your first packing list.").foregroundStyle(BoardPalette.secondary)}}
                 ForEach(deck.archive.trips.sorted{$0.departureSortKey<$1.departureSortKey}){t in
                     NavigationLink{TripDetail(id:t.id)}label:{
                         Ticket{
-                            Text(t.departureLabel()+" → "+t.returnLabel()).font(.caption.monospaced()).foregroundStyle(Wing.lime)
-                            Text(t.name).font(.title2.bold()).foregroundStyle(Wing.stone)
-                            Divider().overlay(Wing.line)
+                            Text(t.departureLabel()+" → "+t.returnLabel()).font(.caption.monospaced()).foregroundStyle(BoardPalette.green)
+                            Text(t.name).font(.title2.bold()).foregroundStyle(BoardPalette.text)
+                            Divider().overlay(BoardPalette.divider)
                             HStack{Label("\(t.bags.count) bags",systemImage:"suitcase");Spacer();Text("\(t.packedCount)/\(t.items.count) packed")}
-                                .font(.subheadline).foregroundStyle(Wing.dim)
+                                .font(.subheadline).foregroundStyle(BoardPalette.secondary)
                         }
                     }.buttonStyle(.plain).accessibilityLabel("Trip: \(t.name)").accessibilityIdentifier("trip-\(t.name)")
                 }
@@ -32,7 +32,7 @@ struct TripBoard:View{
     }
 }
 func route(_ name:String,_ icon:String,_ sub:String)->some View{
-    Ticket{HStack(spacing:14){Image(systemName:icon).font(.title2).foregroundStyle(Wing.lime);VStack(alignment:.leading){Text(name).font(.headline).foregroundStyle(Wing.stone);Text(sub).font(.caption).foregroundStyle(Wing.dim)};Spacer();Image(systemName:"chevron.right").foregroundStyle(Wing.lime)}}.accessibilityElement(children:.combine)
+    Ticket{HStack(spacing:14){Image(systemName:icon).font(.title2).foregroundStyle(BoardPalette.green);VStack(alignment:.leading){Text(name).font(.headline).foregroundStyle(BoardPalette.text);Text(sub).font(.caption).foregroundStyle(BoardPalette.secondary)};Spacer();Image(systemName:"chevron.right").foregroundStyle(BoardPalette.green)}}.accessibilityElement(children:.combine)
 }
 struct TripEditor:View{
     let id:UUID?
@@ -90,7 +90,7 @@ struct TripDetail:View{
                     Text("item rows packed · \(t.essentialRemaining) essentials left")
                     if !t.notes.isEmpty{Text(t.notes).font(.subheadline)}
                 }
-                if t.unknownCount>0 || t.unassignedCount>0{Ticket{Label("Review packing",systemImage:"exclamationmark.triangle.fill").foregroundStyle(Wing.red);Text("\(t.unknownCount) units have unknown weight. \(t.unassignedCount) item rows have no bag.").font(.subheadline)}}
+                if t.unknownCount>0 || t.unassignedCount>0{Ticket{Label("Review packing",systemImage:"exclamationmark.triangle.fill").foregroundStyle(BoardPalette.warning);Text("\(t.unknownCount) units have unknown weight. \(t.unassignedCount) item rows have no bag.").font(.subheadline)}}
                 NavigationLink{Checklist(id:id)}label:{route("Checklist","checklist","Create and check off items")}.buttonStyle(.plain)
                 NavigationLink{BagsScreen(id:id)}label:{route("Bags & limits","suitcase.rolling","\(t.bags.count) bags · your own limits")}.buttonStyle(.plain)
                 NavigationLink{MovePlanner(id:id)}label:{route("Balance load","arrow.left.arrow.right","Compare before and after a move")}.buttonStyle(.plain)

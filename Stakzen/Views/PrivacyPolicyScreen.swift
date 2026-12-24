@@ -71,8 +71,8 @@ struct PrivacyPolicyScreen: View {
                 }
                 .padding(.horizontal,16).padding(.vertical,12)
                 .frame(maxWidth:.infinity,alignment:.leading)
-                .background(Wing.slate)
-                .foregroundStyle(Wing.stone)
+                .background(BoardPalette.panel)
+                .foregroundStyle(BoardPalette.text)
                 Divider()
                 PolicyDocumentView(request:request,status:$status)
                     .accessibilityIdentifier("privacyPolicyWebView")

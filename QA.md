@@ -1,4 +1,6 @@
-# SlateWing initial developer QA
+# Stakzen developer QA
+
+## Verification before the Stakzen rebrand
 - Xcode 27.3 (27C47), SDK 27.3, iPhone 17e simulator iOS 26.5. Deployment target 18.0 verified; iOS18 runtime unavailable on this Mac.
 - Debug simulator build, Release simulator, unsigned generic iPhone Release succeeded. Exact built Bundle ID com.shalehummingbird.slatewing, min 18.0, PrivacyInfo.xcprivacy present, demo/sample strings absent from Release executable. AppIcon 1024×1024, no alpha, original AI-designed locally rendered icon.
 - 5 unit tests passed (gross/unknown/overflow, before/after move, canonical mass conversion, CRUD/template/award persistence, corrupt archive no overwrite). UI test passed 35.528s, actual onboarding, invalid name, create trip/bag/item, real packed state, relaunch persistence, achievements. 0 failures.

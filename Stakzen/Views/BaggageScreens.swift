@@ -9,10 +9,10 @@ struct BagsScreen:View{
             BoardTitle(code:"LOAD / MEASURE",title:"Bags & limits",detail:"Set your own limits and empty bag weights. No airline rules are inferred.")
             ActionButton(title:"Add bag"){edit=BagEdit(value:nil)}.accessibilityIdentifier("addBag")
             if let t=deck.trip(id){
-                if t.bags.isEmpty{Ticket{Text("No bags yet").font(.headline);Text("Add a bag with its tare and limit.").foregroundStyle(Wing.dim)}}
+                if t.bags.isEmpty{Ticket{Text("No bags yet").font(.headline);Text("Add a bag with its tare and limit.").foregroundStyle(BoardPalette.secondary)}}
                 ForEach(t.bags){bag in
                     Ticket{
-                        HStack{Image(systemName:"suitcase.rolling.fill").foregroundStyle(Wing.lime);Text(bag.name).font(.title2.bold());Spacer()}
+                        HStack{Image(systemName:"suitcase.rolling.fill").foregroundStyle(BoardPalette.green);Text(bag.name).font(.title2.bold());Spacer()}
                         WeightMeter(totals:t.totals(bag)).accessibilityIdentifier("weight-\(bag.name)")
                         HStack{Button("Edit bag"){edit=BagEdit(value:bag)};Spacer();Button("Delete bag",role:.destructive){deleting=bag.id}}.font(.subheadline)
                     }
@@ -69,28 +69,28 @@ struct MovePlanner:View{
         FlightScreen{
             BoardTitle(code:"WHAT IF / REBALANCE",title:"Balance load",detail:"Choose an item row and compare the gross planned weight before applying a move.")
             if let t=deck.trip(id){
-                if t.items.isEmpty || t.bags.isEmpty{Ticket{Text("Add at least one item and one bag first.").foregroundStyle(Wing.dim)}}
+                if t.items.isEmpty || t.bags.isEmpty{Ticket{Text("Add at least one item and one bag first.").foregroundStyle(BoardPalette.secondary)}}
                 else{
                     Ticket{
                         Picker("Item",selection:$item){Text("Choose item").tag(UUID?.none);ForEach(t.items){i in Text(i.name).tag(Optional(i.id))}}.accessibilityIdentifier("moveItem")
                         Picker("Move into",selection:$into){Text("Unassigned").tag(UUID?.none);ForEach(t.bags){b in Text(b.name).tag(Optional(b.id))}}.accessibilityIdentifier("moveDestination")
                     }
                     if let item,let original=t.items.first(where:{$0.id==item}),let projected=t.projected(itemID:item,to:into){
-                        if original.mass==nil{Ticket{Text("Unknown item weight: projected totals are lower bounds.").foregroundStyle(Wing.red)}}
+                        if original.mass==nil{Ticket{Text("Unknown item weight: projected totals are lower bounds.").foregroundStyle(BoardPalette.warning)}}
                         ForEach(t.bags){bag in
                             let before=t.totals(bag),after=projected.totals(bag)
                             Ticket{
                                 Text(bag.name).font(.headline)
-                                HStack{Text(before.unknown>0 ? "≥ "+unit.displayLower(before.planned):unit.display(before.planned));Image(systemName:"arrow.right");Text(after.unknown>0 ? "≥ "+unit.displayLower(after.planned):unit.display(after.planned)).foregroundStyle(after.overflow ? Wing.red:Wing.lime).fontWeight(.bold)}.font(.system(.body,design:.monospaced))
-                                if after.overflow{Text("Projected over by at least "+unit.displayLower(-after.remaining)).font(.caption.bold()).foregroundStyle(Wing.red)}
-                                else if after.unknown>0{Text("At most "+unit.displayUpper(after.remaining)+" remaining; unknown mass").font(.caption).foregroundStyle(Wing.dim)}
-                                else{Text(unit.display(after.remaining)+" remaining").font(.caption).foregroundStyle(Wing.dim)}
+                                HStack{Text(before.unknown>0 ? "≥ "+unit.displayLower(before.planned):unit.display(before.planned));Image(systemName:"arrow.right");Text(after.unknown>0 ? "≥ "+unit.displayLower(after.planned):unit.display(after.planned)).foregroundStyle(after.overflow ? BoardPalette.warning:BoardPalette.green).fontWeight(.bold)}.font(.system(.body,design:.monospaced))
+                                if after.overflow{Text("Projected over by at least "+unit.displayLower(-after.remaining)).font(.caption.bold()).foregroundStyle(BoardPalette.warning)}
+                                else if after.unknown>0{Text("At most "+unit.displayUpper(after.remaining)+" remaining; unknown mass").font(.caption).foregroundStyle(BoardPalette.secondary)}
+                                else{Text(unit.display(after.remaining)+" remaining").font(.caption).foregroundStyle(BoardPalette.secondary)}
                             }
                         }
                         if original.bagID != into{ActionButton(title:"Apply move"){let run={if deck.move(id,item,to:into){applied=true}};if reduced{run()}else{withAnimation(.easeInOut(duration:0.2)){run()}}}.accessibilityIdentifier("applyMove")}
-                        else{Text("Choose a different destination to change the load.").font(.subheadline).foregroundStyle(Wing.dim)}
+                        else{Text("Choose a different destination to change the load.").font(.subheadline).foregroundStyle(BoardPalette.secondary)}
                     }
-                    if applied{Label("Move saved",systemImage:"checkmark.circle.fill").foregroundStyle(Wing.lime)}
+                    if applied{Label("Move saved",systemImage:"checkmark.circle.fill").foregroundStyle(BoardPalette.green)}
                 }
             }
         }.navigationTitle("").navigationBarTitleDisplayMode(.inline)

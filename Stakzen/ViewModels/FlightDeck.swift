@@ -7,7 +7,7 @@ import SwiftUI
     init(storage:TripStorage = .standard){self.storage=storage;do{archive=try storage.load()}catch{available=false;self.error="Your saved trips could not be opened. The existing archive has not been changed."}}
     func trip(_ id:UUID)->TravelTrip?{archive.trips.first{$0.id==id}}
     @discardableResult private func commit(_ edit:(inout TravelArchive)->Void)->Bool{
-        guard available else{error="Your archive is unavailable. Reopen Slate Wing to try again.";return false}
+        guard available else{error="Your archive is unavailable. Reopen Stakzen to try again.";return false}
         var copy=archive;edit(&copy);copy.award()
         guard copy.valid else{error="That change is invalid. No data was changed.";return false}
         do{try storage.save(copy);archive=copy;return true}catch{self.error="Couldn't save. Your previous data is safe. Try again.";return false}

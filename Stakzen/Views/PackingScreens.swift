@@ -16,18 +16,18 @@ struct Checklist:View{
             if let t=deck.trip(id){
                 let items=t.items.filter{i in switch filter{case .all:true;case .remaining:!i.packed;case .essential:i.essential;case .unassigned:i.bagID==nil}}
                 Text("\(t.packedCount) of \(t.items.count) packed").font(.headline.monospaced()).accessibilityIdentifier("packedCount")
-                if items.isEmpty{Ticket{Text("Nothing in this view").font(.headline);Text("Add an item or change the filter.").foregroundStyle(Wing.dim)}}
+                if items.isEmpty{Ticket{Text("Nothing in this view").font(.headline);Text("Add an item or change the filter.").foregroundStyle(BoardPalette.secondary)}}
                 ForEach(items){i in
                     Ticket{
                         HStack(alignment:.top,spacing:12){
-                            Button{if reduced{_ = deck.toggle(id,i.id)}else{withAnimation(.easeInOut(duration:0.15)){_ = deck.toggle(id,i.id)}}}label:{Image(systemName:i.packed ? "checkmark.square.fill":"square").font(.system(size:26)).foregroundStyle(Wing.lime).frame(minWidth:44,minHeight:44)}.buttonStyle(.plain).accessibilityLabel(i.packed ? "Unpack \(i.name)":"Pack \(i.name)").accessibilityIdentifier("pack-\(i.name)")
+                            Button{if reduced{_ = deck.toggle(id,i.id)}else{withAnimation(.easeInOut(duration:0.15)){_ = deck.toggle(id,i.id)}}}label:{Image(systemName:i.packed ? "checkmark.square.fill":"square").font(.system(size:26)).foregroundStyle(BoardPalette.green).frame(minWidth:44,minHeight:44)}.buttonStyle(.plain).accessibilityLabel(i.packed ? "Unpack \(i.name)":"Pack \(i.name)").accessibilityIdentifier("pack-\(i.name)")
                             VStack(alignment:.leading,spacing:4){
                                 Text(i.name).font(.headline)
-                                Label(i.category.rawValue,systemImage:i.category.icon).font(.caption).foregroundStyle(Wing.dim)
+                                Label(i.category.rawValue,systemImage:i.category.icon).font(.caption).foregroundStyle(BoardPalette.secondary)
                                 Text("\(i.quantity) × "+(i.mass.map{unit.display($0)} ?? "unknown weight")).font(.caption.monospaced())
-                                Text(t.bags.first(where:{$0.id==i.bagID})?.name ?? "Unassigned").font(.caption).foregroundStyle(i.bagID==nil ? Wing.red:Wing.dim)
-                                if i.essential{Text("ESSENTIAL").font(.caption2.weight(.black)).foregroundStyle(Wing.lime)}
-                                if !i.notes.isEmpty{Text(i.notes).font(.caption).foregroundStyle(Wing.dim)}
+                                Text(t.bags.first(where:{$0.id==i.bagID})?.name ?? "Unassigned").font(.caption).foregroundStyle(i.bagID==nil ? BoardPalette.warning:BoardPalette.secondary)
+                                if i.essential{Text("ESSENTIAL").font(.caption2.weight(.black)).foregroundStyle(BoardPalette.green)}
+                                if !i.notes.isEmpty{Text(i.notes).font(.caption).foregroundStyle(BoardPalette.secondary)}
                             };Spacer(minLength:0)
                         }
                         HStack{Button("Edit"){editor=ItemEdit(value:i)}.accessibilityIdentifier("edit-\(i.name)");Spacer();Menu("Actions"){Button("Save as reusable item"){_ = deck.saveTemplate(i)};Button("Delete item",role:.destructive){deleting=i.id}}}.font(.subheadline)

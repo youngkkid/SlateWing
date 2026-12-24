@@ -1,5 +1,5 @@
 import XCTest
-@testable import SlateWing
+@testable import Stakzen
 final class TravelTests:XCTestCase{
     func testGrossTotalsAndUnknown(){
         let bag=Bag(name:"Carry-on",limit:8000,tare:2000),date=Date()
@@ -93,6 +93,6 @@ extension TravelTests {
         XCTAssertFalse(PrivacyPolicyDocument.permitsExplicitExternalLink(URL(string:"https://example.com/")!))
         let file=try XCTUnwrap(PrivacyPolicyDocument.bundled)
         let html=try String(contentsOf:file,encoding:.utf8)
-        XCTAssertTrue(html.contains("Slate Wing — Privacy Policy"))
+        XCTAssertTrue(html.contains("Stakzen — Privacy Policy"))
     }
 }
